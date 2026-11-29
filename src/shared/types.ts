@@ -706,6 +706,8 @@ export type MessageType =
   | { type: 'GET_SUBSCRIPTIONS' }
   // Scraper health check (developer setting)
   | { type: 'SCRAPE_HEALTH'; platform: 'reddit' | 'twitter' | 'youtube' | 'instagram' | 'facebook' | 'linkedin'; loads?: number; posts?: number; fields?: Record<string, { seen: number; found: number }> }
+  // A home feed where no posts were found, sent with the person's say-so (shared/layout-report.ts)
+  | { type: 'LAYOUT_REPORT'; platform: 'reddit' | 'twitter' | 'youtube' | 'instagram' | 'facebook' | 'linkedin'; layout: string; path: string; width: number; height: number; lang: string }
   | { type: 'GET_SCRAPE_HEALTH' }
   | { type: 'RUN_SCRAPE_HEALTH_CHECK' };
 

@@ -5,6 +5,7 @@ import { getSecrets, withoutSecrets } from '../shared/secrets';
 import { syncResearchConsent } from '../shared/research-consent';
 import { SCORE_MESSAGE_PLATFORM, canScoreFrom } from '../shared/scoring-surfaces';
 import { recordScrapeHealth, runDailyScrapeHealthCheck, runScrapeHealthCheckNow, getScrapeHealth } from './scrapeHealth';
+import { sendLayoutReport } from './layoutReport';
 import { takeBurstCard, recordBurstSignal, logBurstEvent, watchStrictnessChanges } from './burst';
 import { takeWeekCard, recordWeekOutcome, buildWeekCard } from './weekReview';
 import { takeStepUpCard, recordStepUpOutcome } from './stepUp';
@@ -805,6 +806,10 @@ async function handleMessage(
     case 'SCRAPE_HEALTH': {
       await recordScrapeHealth(message.platform, { loads: message.loads, posts: message.posts, fields: message.fields });
       return { success: true };
+    }
+
+    case 'LAYOUT_REPORT': {
+      return { success: await sendLayoutReport(message) };
     }
 
     case 'GET_SCRAPE_HEALTH': {
