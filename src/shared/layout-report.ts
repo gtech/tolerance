@@ -50,12 +50,19 @@ export function shouldAskForLayout(s: LayoutCheckState): boolean {
     s.msOnHomeFeed >= LAYOUT_ASK_AFTER_MS && s.scrolledScreens >= LAYOUT_ASK_SCREENS;
 }
 
-// Asked at most once for each site in each version: a new version may have the fix, and
-// if it doesn't the report is worth having again. Kept in chrome.storage.local.
-export type LayoutAsked = Partial<Record<HealthPlatform, string>>;   // site -> version asked in
+// Asked at most once a week for each site, and again straight away in a new version (it
+// may have the fix, and if it doesn't the report is worth having again). Once per
+// version was the rule until December 2026: someone asked in November was then never
+// asked when Twitter changed its markup in the same version. Kept in chrome.storage.local.
+export const LAYOUT_ASK_AGAIN_MS = 7 * 24 * 60 * 60 * 1000;
+export interface LayoutAskedRecord { version: string; at: number }
+// site -> when it was last asked. A bare version string is the old format, with no time.
+export type LayoutAsked = Partial<Record<HealthPlatform, LayoutAskedRecord | string>>;
 
-export function alreadyAsked(asked: LayoutAsked | undefined, platform: HealthPlatform, version: string): boolean {
-  return asked?.[platform] === version;
+export function alreadyAsked(asked: LayoutAsked | undefined, platform: HealthPlatform, version: string, now: number): boolean {
+  const last = asked?.[platform];
+  if (!last || typeof last === 'string') return false;
+  return last.version === version && now - last.at < LAYOUT_ASK_AGAIN_MS;
 }
 
 // ---- What is sent ------------------------------------------------------------------

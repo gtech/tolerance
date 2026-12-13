@@ -40,7 +40,9 @@ describe('parseEngagementLabel', () => {
 describe('post selectors', () => {
   it('cover both the old layout and the rebuilt one', () => {
     expect(CELL_SELECTOR).toContain('[data-testid="cellInnerDiv"]');
-    expect(CELL_SELECTOR).toContain('div[role="link"][data-href*="/status/"]');
+    // Not by role: it was "link" in November 2026 and "article" from December
+    expect(CELL_SELECTOR).not.toContain('role=');
+    expect(CELL_SELECTOR).toContain('div[data-href*="/status/"]');
     expect(TWEET_SELECTOR).toContain('article[data-testid="tweet"]');
     expect(TWEET_CELL_SELECTORS).toHaveLength(2);
   });

@@ -62,11 +62,23 @@ describe('shouldAskForLayout', () => {
 });
 
 describe('alreadyAsked', () => {
-  it('is once for each site in each version', () => {
-    expect(alreadyAsked(undefined, 'instagram', '0.1.46')).toBe(false);
-    expect(alreadyAsked({ instagram: '0.1.46' }, 'instagram', '0.1.46')).toBe(true);
-    expect(alreadyAsked({ instagram: '0.1.46' }, 'facebook', '0.1.46')).toBe(false);
-    expect(alreadyAsked({ instagram: '0.1.45' }, 'instagram', '0.1.46')).toBe(false);
+  const now = 1_800_000_000_000;
+  const day = 24 * 60 * 60 * 1000;
+
+  it('is once a week for each site', () => {
+    expect(alreadyAsked(undefined, 'instagram', '0.1.47', now)).toBe(false);
+    expect(alreadyAsked({ instagram: { version: '0.1.47', at: now - day } }, 'instagram', '0.1.47', now)).toBe(true);
+    expect(alreadyAsked({ instagram: { version: '0.1.47', at: now - day } }, 'facebook', '0.1.47', now)).toBe(false);
+    expect(alreadyAsked({ instagram: { version: '0.1.47', at: now - 8 * day } }, 'instagram', '0.1.47', now)).toBe(false);
+  });
+
+  it('asks again straight away in a new version', () => {
+    expect(alreadyAsked({ instagram: { version: '0.1.46', at: now - day } }, 'instagram', '0.1.47', now)).toBe(false);
+  });
+
+  // Someone asked in November 2026 was never asked when Twitter changed in December
+  it('does not count an ask recorded the old way, with no time', () => {
+    expect(alreadyAsked({ twitter: '0.1.46' }, 'twitter', '0.1.46', now)).toBe(false);
   });
 });
 

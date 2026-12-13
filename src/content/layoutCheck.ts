@@ -68,8 +68,9 @@ async function maybeAsk(site: HealthPlatform): Promise<void> {
     const settings = stored.settings as { platforms?: Partial<Record<HealthPlatform, boolean>> } | undefined;
     if (settings?.platforms?.[site] === false) return;
     const asked = stored[STORAGE_KEY] as LayoutAsked | undefined;
-    if (alreadyAsked(asked, site, version)) return;
-    await chrome.storage.local.set({ [STORAGE_KEY]: { ...asked, [site]: version } });
+    const now = Date.now();
+    if (alreadyAsked(asked, site, version, now)) return;
+    await chrome.storage.local.set({ [STORAGE_KEY]: { ...asked, [site]: { version, at: now } } });
   } catch {
     return; // Extension context lost
   }

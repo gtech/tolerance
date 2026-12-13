@@ -5,7 +5,7 @@
 // layouts are handled, since the old one may still be served to some people.
 //
 //   old: [data-testid="cellInnerDiv"] > ... > article[data-testid="tweet"]
-//   new: li[data-index] > (div.flex.flex-col >)? div[role="link"][data-href="/user/status/ID"] > article
+//   new: li[data-index] > (div.flex.flex-col >)? div[data-href="/user/status/ID"] > article
 //
 // In the new layout a quoted post is the same wrapper again, inside the article, and
 // a repost is an outer article (the "X reposted" line) holding the post's own article.
@@ -15,7 +15,10 @@
 
 const OLD_CELL = '[data-testid="cellInnerDiv"]';
 const OLD_TWEET = 'article[data-testid="tweet"]';
-export const POST_LINK_SELECTOR = 'div[role="link"][data-href*="/status/"]';
+// The wrapper's role was "link" until December 2026, when top-level posts became
+// role="article" (quoted posts kept "link"). The data-href is what marks a post, so the
+// role is not relied on.
+export const POST_LINK_SELECTOR = 'div[data-href*="/status/"]';
 const NEW_CELL = `${POST_LINK_SELECTOR}:not(article *)`;
 const NEW_TWEET = `${NEW_CELL} > article`;
 
