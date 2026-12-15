@@ -843,6 +843,7 @@
 
     /* Hide Facebook Reels / Hide YouTube Shorts Toggle Sliders */
     #fb-reels-slider:before,
+    #ig-reels-slider:before,
     #yt-shorts-slider:before,
     #yt-playables-slider:before,
     #twitch-recaps-slider:before,
@@ -859,6 +860,7 @@
     }
 
     #fb-reels-toggle:checked + #fb-reels-slider,
+    #ig-reels-toggle:checked + #ig-reels-slider,
     #yt-shorts-toggle:checked + #yt-shorts-slider,
     #yt-playables-toggle:checked + #yt-playables-slider,
     #platform-twitch:checked + #twitch-recaps-slider,
@@ -867,6 +869,7 @@
     }
 
     #fb-reels-toggle:checked + #fb-reels-slider:before,
+    #ig-reels-toggle:checked + #ig-reels-slider:before,
     #yt-shorts-toggle:checked + #yt-shorts-slider:before,
     #yt-playables-toggle:checked + #yt-playables-slider:before,
     #platform-twitch:checked + #twitch-recaps-slider:before,
@@ -1339,6 +1342,20 @@
         </div>
         <div style="margin-top: 12px; font-size: 13px; color: #888; line-height: 1.5;">
           Removes the Reels carousel and reel posts from your Facebook feed.
+        </div>
+      </div>
+      <div class="card" id="ig-reels-section" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #4a4a8a;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <h2 style="display: flex; align-items: center; gap: 8px;">
+            Hide Instagram Reels button
+          </h2>
+          <label style="position: relative; display: inline-block; width: 52px; height: 28px; flex-shrink: 0;">
+            <input type="checkbox" id="ig-reels-toggle" checked style="opacity: 0; width: 0; height: 0;">
+            <span id="ig-reels-slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: 0.3s; border-radius: 28px;"></span>
+          </label>
+        </div>
+        <div style="margin-top: 12px; font-size: 13px; color: #888; line-height: 1.5;">
+          Removes the Reels button from Instagram's menu, so the swipe feed is one less click away. Reels shared with you still open.
         </div>
       </div>
       <div class="card" id="yt-shorts-section" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #4a4a8a;">

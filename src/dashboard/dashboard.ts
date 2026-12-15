@@ -62,6 +62,7 @@ async function init(): Promise<void> {
   await setupTrustedBlurPhase();
   await setupGroundingSettings();
   await setupFacebookReelsSetting();
+  await setupInstagramReelsSetting();
   await setupYouTubeShortsSetting();
   await setupYouTubePlayablesSetting();
   await setupResearchSetting();
@@ -150,7 +151,18 @@ async function setupFacebookReelsSetting(): Promise<void> {
   });
 }
 
-// Hide YouTube Shorts card (off unless turned on)
+// Hide Instagram Reels button card (on unless turned off)
+async function setupInstagramReelsSetting(): Promise<void> {
+  const toggle = document.getElementById('ig-reels-toggle') as HTMLInputElement | null;
+  if (!toggle) return;
+  toggle.checked = (await getSettings()).hideInstagramReels !== false;
+  toggle.addEventListener('change', async () => {
+    const current = await getSettings();
+    await chrome.storage.local.set({ settings: { ...current, hideInstagramReels: toggle.checked } });
+  });
+}
+
+// Hide YouTube Shorts card (on unless turned off)
 async function setupYouTubeShortsSetting(): Promise<void> {
   const toggle = document.getElementById('yt-shorts-toggle') as HTMLInputElement | null;
   if (!toggle) return;

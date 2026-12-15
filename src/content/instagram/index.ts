@@ -16,9 +16,11 @@ import { coverText } from '../../shared/cover-text';
 import { applyBlurPrefs, hoverRevealEnabled } from '../blurPrefs';
 import { GATE_POST_ATTR, GATE_DONE_ATTR, releaseIfStillUnscraped, watchGate } from '../gateSwitch';
 import { watchForReload } from '../reloadNotice';
+import { watchReelsButton } from './reelsButton';
 
 // The manifest's CSS gate can't see client-side navigation, so check the page as it changes
 setInterval(watchGate('instagram', isValidFeedPage), 250);
+watchReelsButton();
 
 // Track processed posts to avoid re-processing
 const processedPostIds = new Set<string>();

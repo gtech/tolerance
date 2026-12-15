@@ -508,6 +508,8 @@ export interface Settings {
   logLevel?: LogLevel;
   // Hide Facebook Reels (the Reels tray and reel posts in the feed). Default: true
   hideFacebookReels?: boolean;
+  // Hide the Reels button in Instagram's menu. Default: true
+  hideInstagramReels?: boolean;
   // Hide YouTube Shorts (shelves, menu entries, channel tab; /shorts links open in
   // the normal player). Default: true (false until 0.1.35)
   hideYouTubeShorts?: boolean;
