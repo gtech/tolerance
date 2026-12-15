@@ -140,6 +140,15 @@
     },
     {
       "matches": [
+        "*://www.instagram.com/*"
+      ],
+      "css": [
+        "instagram-reels-button.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "*://www.youtube.com/*"
       ],
       "js": [

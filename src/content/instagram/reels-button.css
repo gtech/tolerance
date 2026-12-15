@@ -1,0 +1,11 @@
+/* Injected by the manifest on every Instagram page before it renders: hides the Reels
+   button in the menu from first paint (Settings: "Hide Instagram Reels button").
+   The button is a link to exactly /reels/ (a single reel's link is /reels/ID or
+   /reel/ID, so posts are not touched). Its menu item is three levels up; that wrapper
+   is hidden too so no gap is left, and the link on its own in case the wrapper changes.
+   The content script adds .tolerance-ig-show-reels to <html> when the setting is off
+   (see reelsButton.ts). */
+html:not(.tolerance-ig-show-reels) div:has(> span > div > a[href="/reels/"]),
+html:not(.tolerance-ig-show-reels) a[href="/reels/"] {
+  display: none !important;
+}
