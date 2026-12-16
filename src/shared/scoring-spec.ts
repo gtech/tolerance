@@ -32,7 +32,11 @@
 // who has been told what is under the cover has less cause to open it.
 // v14: "reason" goes back to what grabs attention and what the post gives back. The
 // v13 gist is now an option (Settings.gistSummaries), off by default.
-export const SCORING_SPEC_VERSION = 14;
+// v15: same rubric; every prompt now gives today's date and says news from after the
+// model's training is real. Big real news (a famous open problem solved, a state of
+// emergency over cyberattacks) was being scored as sensational because it was new to
+// the model.
+export const SCORING_SPEC_VERSION = 15;
 
 // Put ahead of the text of a post the site itself marks as an ad, so the model can't miss it
 export const SPONSORED_PREFIX = '[Sponsored] ';
@@ -183,6 +187,15 @@ function mediaNotes(posts: ScoringPost[]): string {
   return notes.length ? `\n\n${notes.join('\n')}` : '';
 }
 
+// The models' training ends a year or more before the posts they read, so real news
+// from after it (an open problem solved, a state of emergency over cyberattacks) looked
+// too big to be true and was scored as sensational. Today's date and the reminder that
+// the news is newer than the model sit outside the rubric with the other notes. The
+// date changes the cached opening of the prompt once a day, which costs next to nothing.
+export function currentEventsNote(today: Date = new Date()): string {
+  return `\n\nCurrent events: today is ${today.toISOString().slice(0, 10)}. The posts are from now, and much of the news in them happened after your training data ends. Take events a post reports as real. Do not raise the score, or call a post sensational, exaggerated or fake in the reason, because the event sounds surprising, unprecedented or unlikely to you: big things do happen. Judge how it is told, not how big it is. A major event stated plainly (a famous unsolved problem proved, a state of emergency declared) is plain information and scores like any plain headline; the same event wrapped in outrage, "you won't believe" or a teaser is bait.`;
+}
+
 // Sits outside the rubric, so it still applies when the user edits the rubric
 function platformNotes(adNote: boolean, aiNote: boolean): string {
   const ads = adNote
@@ -193,7 +206,7 @@ function platformNotes(adNote: boolean, aiNote: boolean): string {
   const ai = aiNote
     ? `\n\nAI-generated content: a post counts as AI-generated only when that is declared: it is labeled ${AI_LABEL_PREFIX.trim()}, its author says so (for example #aiart, #aigenerated, "made with Sora", "generated with Midjourney"), or its picture carries an AI generator's watermark or an "AI info" label. Give such a post score 10 and say it is AI-generated in the reason. Do not guess from style: writing that merely sounds machine-made, or a polished image, is not a declaration. A post that discusses AI is not AI-generated.`
     : '';
-  return ads + ai;
+  return currentEventsNote() + ads + ai;
 }
 
 function themeSection(themes: ScoringTheme[], batch: boolean): string {

@@ -1,6 +1,32 @@
 import { describe, it, expect } from 'vitest';
 import { isAiLabelText } from '../src/shared/ai-label';
-import { AI_LABEL_PREFIX, activeRubric, buildBatchPrompt, buildMediaPrompt, buildSinglePrompt, IMAGE_DESCRIPTION_MAX, MEDIA_POST_ID, parseDims, pickPostResult, readImageDescription, readScore, RUBRIC, rubricHash, scoreFromDims, siteLabels, SPONSORED_PREFIX } from '../src/shared/scoring-spec';
+import { AI_LABEL_PREFIX, activeRubric, buildBatchPrompt, buildMediaPrompt, buildSinglePrompt, currentEventsNote, IMAGE_DESCRIPTION_MAX, MEDIA_POST_ID, parseDims, pickPostResult, readImageDescription, readScore, RUBRIC, rubricHash, scoreFromDims, siteLabels, SPONSORED_PREFIX } from '../src/shared/scoring-spec';
+
+// Real news from after the model's training was scored as sensational (December 2026)
+describe('current events note', () => {
+  const posts = (['reddit', 'twitter', 'youtube', 'instagram', 'facebook', 'linkedin'] as const)
+    .map(platform => ({ id: 'a', platform, text: 'Post', source: 'Someone' }));
+
+  it('gives today\'s date', () => {
+    expect(currentEventsNote(new Date('2026-12-16T09:00:00Z'))).toContain('today is 2026-12-16');
+  });
+
+  it('says reported events are real and that size is not sensationalism', () => {
+    const note = currentEventsNote();
+    expect(note).toContain('Take events a post reports as real');
+    expect(note).toMatch(/not how big it is/);
+  });
+
+  it('is in every prompt on every platform, even with a custom rubric, ads and AI notes off', () => {
+    for (const post of posts) {
+      for (const prompt of [
+        buildBatchPrompt([post]), buildSinglePrompt(post), buildMediaPrompt(post),
+        buildBatchPrompt([post], [], undefined, 'My rubric', false, false),
+        buildSinglePrompt(post, [], 'My rubric', false, false),
+      ]) expect(prompt).toContain('Current events: today is ');
+    }
+  });
+});
 
 describe('ad note', () => {
   const posts = (['reddit', 'twitter', 'youtube', 'instagram', 'facebook'] as const)
