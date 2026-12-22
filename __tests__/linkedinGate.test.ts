@@ -8,7 +8,11 @@ describe('LinkedIn', () => {
   it('scores the home feed and nothing else', () => {
     expect(isLinkedInFeedPath('/feed/')).toBe(true);
     expect(isLinkedInFeedPath('/feed')).toBe(true);
-    for (const path of ['/', '/messaging/', '/messaging/thread/2-abc/', '/in/someone/', '/feed/update/urn:li:activity:1/', '/notifications/', '/jobs/', '/search/results/all/']) {
+    // Where the feed moved in December 2026
+    expect(isLinkedInFeedPath('/feed/foryou/')).toBe(true);
+    expect(isLinkedInFeedPath('/feed/foryou')).toBe(true);
+    expect(isLinkedInFeedPath('/feed/following/')).toBe(true);
+    for (const path of ['/feed/update/', '/feed/hashtag/x/', '/feed/foryou/extra/', '/messaging/', '/messaging/thread/2-abc/', '/in/someone/', '/feed/update/urn:li:activity:1/', '/notifications/', '/jobs/', '/search/results/all/']) {
       expect(isLinkedInFeedPath(path), path).toBe(false);
     }
   });

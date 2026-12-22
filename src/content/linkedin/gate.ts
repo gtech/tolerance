@@ -23,6 +23,9 @@ export function liGateCss(scope: string): string {
 
 // The home feed only. Search results, profiles, company pages and single posts are
 // places people go on purpose, and messaging is never read.
+// The feed was /feed/ until December 2026, when it moved to /feed/foryou/. A tab of the
+// feed is one plain word after /feed/, so other tabs LinkedIn adds count too; a single
+// post (/feed/update/urn:.../) or a hashtag (/feed/hashtag/x/) has more after it.
 export function isLinkedInFeedPath(pathname: string): boolean {
-  return pathname === '/feed' || pathname === '/feed/';
+  return /^\/feed(\/[a-z]+)?\/?$/.test(pathname) && !/^\/feed\/(update|hashtag)\/?$/.test(pathname);
 }

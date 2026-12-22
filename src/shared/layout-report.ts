@@ -14,6 +14,7 @@
 // Pure functions only, so they can be tested without a browser.
 
 import type { HealthPlatform } from './scrape-health';
+import { isLinkedInFeedPath } from '../content/linkedin/gate';
 
 // ---- When to ask -------------------------------------------------------------------
 
@@ -27,7 +28,7 @@ export function isHomeFeed(platform: HealthPlatform, pathname: string): boolean 
     case 'youtube': return path === '/';
     case 'instagram': return path === '/';
     case 'facebook': return path === '/' || path === '/home.php';
-    case 'linkedin': return path === '/feed';
+    case 'linkedin': return isLinkedInFeedPath(path);
   }
 }
 

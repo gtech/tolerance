@@ -24,6 +24,7 @@ describe('isHomeFeed', () => {
     expect(isHomeFeed('instagram', '/')).toBe(true);
     expect(isHomeFeed('facebook', '/home.php')).toBe(true);
     expect(isHomeFeed('linkedin', '/feed/')).toBe(true);
+    expect(isHomeFeed('linkedin', '/feed/foryou/')).toBe(true);
   });
 
   it('is not messages, profiles, search or a single post', () => {
