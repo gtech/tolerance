@@ -18,6 +18,30 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let postsFound = 0;
 let homeSince: number | null = null;
 
+// How far the person has scrolled. The window's own position isn't enough: LinkedIn
+// (December 2026) scrolls its feed somewhere the window and the page's elements don't
+// report, so it read as 0 after several screens and the notice could never show. Also
+// counted: the furthest any element has been scrolled, and the distance asked for by
+// the wheel and the keyboard, which reach the window whatever does the scrolling.
+let elementScrolled = 0;
+let askedToScroll = 0;
+let listening = false;
+function listenForScrolling(): void {
+  if (listening) return;
+  listening = true;
+  window.addEventListener('scroll', (e) => {
+    const el = e.target as Element | null;
+    if (el && 'scrollTop' in el) elementScrolled = Math.max(elementScrolled, (el as Element).scrollTop);
+  }, { capture: true, passive: true });
+  window.addEventListener('wheel', (e) => {
+    if (e.deltaY > 0) askedToScroll += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+  }, { capture: true, passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'PageDown' || e.key === ' ') askedToScroll += window.innerHeight * 0.85;
+    else if (e.key === 'ArrowDown') askedToScroll += 40;
+  }, { capture: true, passive: true });
+}
+
 function stop(): void {
   if (timer) clearInterval(timer);
   timer = null;
@@ -28,6 +52,7 @@ export function startLayoutCheck(site: HealthPlatform): void {
   if (platform) return;
   platform = site;
   if (postsFound > 0) return;
+  listenForScrolling();
   timer = setInterval(tick, CHECK_MS);
 }
 
@@ -47,7 +72,7 @@ function tick(): void {
   if (!onHomeFeed) { homeSince = null; return; }
   homeSince ??= Date.now();
 
-  const scrolled = Math.max(window.scrollY, document.scrollingElement?.scrollTop ?? 0);
+  const scrolled = Math.max(window.scrollY, document.scrollingElement?.scrollTop ?? 0, elementScrolled, askedToScroll);
   const ask = shouldAskForLayout({
     onHomeFeed,
     msOnHomeFeed: Date.now() - homeSince,
